@@ -79,23 +79,6 @@ Requires Python 3.10+, NumPy, SciPy, PyTorch, pandas, and psutil.
 PyTorch runs on CPU by default; see `requirements.txt` for the CUDA
 wheel install command if you want GPU-accelerated DQN training.
 
-## Troubleshooting
-
-**Proposed Method fails every run (0/N success) while baselines succeed.**
-Check `results/results_raw.csv` — every failed run's `error` column
-holds the full traceback. If the traceback points at PyTorch/OpenMP/MKL
-and every run finishes suspiciously fast, that's almost always a
-`--workers > 1` multiprocessing issue rather than a planner bug: PyTorch
-initializes a CPU thread pool on first use, and forking a worker process
-*after* PyTorch has already been used in the parent produces a
-half-cloned, broken thread pool in the child. This codebase avoids that
-by never calling a PyTorch op in the parent process before workers are
-forked — if you've modified `benchmark_runner.py`/`ablation_runner.py`
-and re-introduced any `ProposedMethod(...)` call before the
-`ctx.Pool(...)` line, that's the first place to look. As a quick
-workaround you can also rerun with `--workers 1` to confirm the planner
-itself is fine outside of multiprocessing.
-
 ## Usage
 
 ### Plan a single path
