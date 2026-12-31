@@ -75,7 +75,7 @@ benchmark/
 pip install -r requirements.txt
 ```
 
-Requires Python 3.10+, NumPy, SciPy, PyTorch, pandas, and psutil.
+Requires Python 3.10+, NumPy, SciPy, PyTorch, pandas, Matplotlib, and psutil.
 PyTorch runs on CPU by default; see `requirements.txt` for the CUDA
 wheel install command if you want GPU-accelerated DQN training.
 
