@@ -2,6 +2,7 @@
 numpy>=1.24
 scipy>=1.10
 pandas>=2.0
+matplotlib>=3.7
 
 # Deep learning (GPU support automatic via CUDA drivers + matching torch wheel)
 # Install the CUDA 12.x wheel for RTX 4050:
